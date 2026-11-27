@@ -25,6 +25,10 @@ export function getClientFallbackReply(query: string): string | null {
     return "I can compare a job description with Aarya's experience. Paste the full description, and I'll summarize the strongest matches and any requirements that aren't clearly covered by his background.";
   }
 
+  if (/\b(chat\s?bot|rag|retrieval[- ]augmented generation|portfolio assistant|portfolio ai|ai assistant)\b/i.test(q)) {
+    return "RAG means Retrieval-Augmented Generation: the system first retrieves relevant information from a knowledge source, then gives it to a language model as context for its answer. Aarya's Portfolio & RAG Assistant retrieves facts from curated portfolio content and sends them to Gemini to generate grounded answers about his work. When the API is unavailable, local fallback replies handle common portfolio questions. [ACTION:navigate:projects]";
+  }
+
   if (/qa\s*suite|playwright|postman|jest|regression|end[-\s]?to[-\s]?end|api\s+test/i.test(q)) {
     return "Aarya built a QA Suite of end-to-end and API tests using Playwright, Postman collections, and Jest to catch regressions on critical user paths.";
   }

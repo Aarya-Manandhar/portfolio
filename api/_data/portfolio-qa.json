@@ -156,6 +156,24 @@
       "answer": "Aarya built a QA Suite of end-to-end and API tests using Playwright, Postman collections, and Jest, aimed at catching regressions on critical user paths."
     },
     {
+      "id": "portfolio_rag_assistant",
+      "questions": [
+        "what is the portfolio chatbot",
+        "tell me about the portfolio assistant",
+        "how does this chatbot work",
+        "how does the RAG assistant work",
+        "what is the RAG model on this portfolio",
+        "what does RAG mean",
+        "what is retrieval augmented generation",
+        "why use RAG for the portfolio assistant",
+        "how does retrieval make the answers accurate",
+        "how does the assistant answer questions about Aarya",
+        "what happens when the AI is offline",
+        "how does the portfolio AI work"
+      ],
+      "answer": "RAG means Retrieval-Augmented Generation: the system retrieves relevant information from a knowledge source, then gives it to a language model as context for its answer. Aarya uses this approach in the Portfolio & RAG Assistant: it retrieves relevant facts from curated portfolio content and sends them to Gemini to generate grounded answers about his work. This helps keep responses tied to the information on the site. When the API is unavailable, local fallback replies handle common portfolio questions; unrelated questions receive a portfolio-specific response."
+    },
+    {
       "id": "baa_ko_achar",
       "questions": [
         "what is Baa-Ko-Achar",

@@ -87,7 +87,7 @@ const qa = JSON.parse(
 );
 const ALL_CONTEXT = qa.entries.map((e) => `[${e.id}] ${e.answer}`).join("\n");
 const CONTEXT_WORDS = new Set((ALL_CONTEXT.toLowerCase().match(/[a-z0-9]+/g) ?? []));
-const PORTFOLIO_ANCHOR_WORDS = new Set(`tech stack work project role position education experience background bio skills skill company employer job internship testing qa suite playwright postman jest build built name tools technology developer`.split(" "));
+const PORTFOLIO_ANCHOR_WORDS = new Set(`tech stack work project role position education experience background bio skills skill company employer job internship testing qa suite playwright postman jest build built name tools technology developer chatbot assistant rag`.split(" "));
 const QUESTION_STOP_WORDS = new Set(`a an the and or but is are was were be been being do does did have has had can could would should will what when where why who whom which how about tell me my your you he she his her they them this that these those it its of for to from in on at with by as i we us please know`.split(" "));
 const index = loadIndex(); // null until you run scripts/build-embeddings.mjs
 
@@ -312,6 +312,14 @@ export default async function handler(req, res) {
     ((question.length < 40 && /\b(dark|light)\s*(mode|theme)\b/i.test(question)) ||
       /\b(toggle|switch|change)\s+(the\s+)?(site\s+)?theme\b/i.test(question) ||
       /\b(scroll|jump|go|take me|navigate|show me)\b.{0,30}\b(projects?|education|about|contact|case[- ]?study|specsense|section)\b/i.test(question));
+  const conversationQuestion = messages
+    .filter((m) => m.role === "user")
+    .slice(-2)
+    .map((m) => m.content)
+    .join("\n");
+  const assistantProjectEntry = qa.entries.find((entry) => entry.id === "portfolio_rag_assistant");
+  const isAssistantProjectQuestion =
+    /\b(chat\s?bot|rag|retrieval[- ]augmented generation|portfolio assistant|portfolio ai|ai assistant)\b/i.test(conversationQuestion);
 
   // Cheap first filter: obviously unrelated questions are answered without any API call.
   if (!isJD && !isSiteCommand && !hasPortfolioAnchor(question)) {
@@ -321,12 +329,14 @@ export default async function handler(req, res) {
     });
   }
 
-  let chunks = null; // retrieved chunks (null = retrieval not used)
+  let chunks = isAssistantProjectQuestion && assistantProjectEntry
+    ? [{ id: assistantProjectEntry.id, text: assistantProjectEntry.answer, score: 1 }]
+    : null; // retrieved or directly selected chunks (null = retrieval not used)
   let debug;
 
   // ---- STEP 1: RETRIEVE ----
   try {
-    if (index) {
+    if (index && !chunks) {
       // Embed the last two visitor messages together, so a follow-up like "why?" still has context
       const query = messages
         .filter((m) => m.role === "user")
