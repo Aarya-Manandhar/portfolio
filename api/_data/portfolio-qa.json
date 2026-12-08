@@ -1,7 +1,7 @@
 {
   "meta": {
     "owner": "Aarya Manandhar",
-    "last_updated": "2026-10-09",
+    "last_updated": "2026-12-08",
     "style": "third person, short answers, only facts from the portfolio",
     "match_threshold_note": "If the best embedding match scores below your threshold, return the fallback answer instead of guessing."
   },
@@ -30,7 +30,7 @@
         "current job",
         "internship"
       ],
-      "answer": "Aarya is currently an AI Developer Intern at Nabil Bank, while completing his final year B.Sc. CSIT degree at Tribhuvan University."
+      "answer": "Aarya is currently an AI Developer Intern at Nabil Bank while completing his B.Sc. CSIT degree at Tribhuvan University, with graduation expected after December 2026."
     },
     {
       "id": "graduation",
@@ -42,7 +42,7 @@
         "is he still a student",
         "when do you finish college"
       ],
-      "answer": "Aarya is completing his B.Sc. in Computer Science and Information Technology at Tribhuvan University, expected November 2026."
+      "answer": "Aarya is completing his B.Sc. in Computer Science and Information Technology at Tribhuvan University, with graduation expected after December 2026."
     },
     {
       "id": "availability",
@@ -54,7 +54,7 @@
         "can I hire you",
         "is he looking for internships"
       ],
-      "answer": "Yes. Aarya is currently working as an AI Developer Intern at Nabil Bank, and is open to full-time roles upon graduation in November 2026. Use the Contact section to reach him."
+      "answer": "Yes. Aarya is an AI Developer Intern at Nabil Bank and is open to full-time roles. He expects to complete his B.Sc. CSIT degree at Tribhuvan University after December 2026. Use the Contact section to reach him."
     },
     {
       "id": "stack",

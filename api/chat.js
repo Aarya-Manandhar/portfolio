@@ -127,12 +127,16 @@ function sanitizeLinks(text) {
   return out.replace(/(?:https?:\/\/|javascript:|data:)[^\s)]*[^\s).,;:!?]/gi, (url) => (isAllowedLink(url) ? url : "[link removed]"));
 }
 
-// Graduation status: after November 2026 (starting Dec 1, 2026), status is Graduated / Completed
-const isGraduatedNow = () => new Date() >= new Date(2026, 11, 1);
+// Graduation was postponed until after December 2026; update status starting Jan 1, 2027.
+const isGraduatedNow = () => new Date() >= new Date(2027, 0, 1);
 
 function adjustEducationContext(rawText) {
   if (!rawText || !isGraduatedNow()) return rawText;
   return rawText
+    .replace(/with graduation expected after December 2026/gi, "and graduated after December 2026")
+    .replace(/expects to complete his B\.Sc\. CSIT degree at Tribhuvan University after December 2026/gi, "completed his B.Sc. CSIT degree at Tribhuvan University after December 2026")
+    .replace(/expected after December 2026/gi, "completed after December 2026 (graduated)")
+    .replace(/graduating after Dec(?:ember)? 2026/gi, "graduated after December 2026")
     .replace(/expected November 2026/gi, "completed in November 2026 (graduated)")
     .replace(/graduating Nov(ember)? 2026/gi, "graduated in November 2026")
     .replace(/final-year (undergraduate|B\.Sc\. CSIT student)/gi, "B.Sc. CSIT graduate")
@@ -143,8 +147,8 @@ function adjustEducationContext(rawText) {
 function buildSystemPrompt(context) {
   const isGraduated = isGraduatedNow();
   const gradNote = isGraduated
-    ? "NOTE: As of December 2026, Aarya has graduated from Tribhuvan University with his B.Sc. CSIT degree (completed November 2026)."
-    : "NOTE: Aarya is currently in his final year at Tribhuvan University, completing his B.Sc. CSIT degree (scheduled to graduate November 2026).";
+    ? "NOTE: As of January 2027, Aarya has graduated from Tribhuvan University with his B.Sc. CSIT degree after the December 2026 postponement."
+    : "NOTE: Aarya is currently in his final year at Tribhuvan University, completing his B.Sc. CSIT degree after its postponement until after December 2026.";
 
   return `You are the AI assistant on Aarya Manandhar's portfolio website. You answer visitors' questions about Aarya (a recruiter, hiring manager or fellow developer is typically asking).
 
